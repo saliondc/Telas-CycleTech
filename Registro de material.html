@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Materiais</title>
+  <link rel="stylesheet" href="css/Style2.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="info">
+        <img src="https://i.pravatar.cc/100" alt="Administrador">
+        <div>
+          <h2>Administrador(a)</h2>
+          <p>Registro de materiais</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="form-section">
+      <h3>Registrar material</h3>
+      <input type="text" id="inputMaterial" placeholder="Material" />
+
+      <h3>Materiais</h3>
+      <div class="materiais-lista" id="listaMateriais">
+        <p>Papel/Papelão</p>
+        <p>Plástico</p>
+        <p>Metal</p>
+        <p>Vidro</p>
+        <p>Eletrônicos</p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="delete" onclick="deletarMaterial()">Deletar</button>
+      <button class="save" onclick="registrarMaterial()">Registrar</button>
+    </div>
+  </div>
+
+  <script>
+    const lista = document.getElementById("listaMateriais");
+    let materialSelecionado = null;
+
+    // Selecionar material na lista
+    lista.addEventListener("click", (e) => {
+      if (e.target.tagName === "P") {
+        const items = lista.querySelectorAll("p");
+        items.forEach(item => item.classList.remove("selecionado"));
+        e.target.classList.add("selecionado");
+        materialSelecionado = e.target;
+      }
+    });
+
+    // Registrar novo material
+    function registrarMaterial() {
+      const input = document.getElementById("inputMaterial");
+      const nome = input.value.trim();
+
+      if (!nome) {
+        alert("Digite o nome de um material para registrar.");
+        return;
+      }
+
+      const novoMaterial = document.createElement("p");
+      novoMaterial.textContent = nome;
+      lista.appendChild(novoMaterial);
+
+      input.value = "";
+      alert(`Material "${nome}" registrado com sucesso!`);
+    }
+
+    // Deletar material selecionado
+    function deletarMaterial() {
+      if (!materialSelecionado) {
+        alert("Selecione um material para deletar.");
+        return;
+      }
+
+      const nome = materialSelecionado.textContent;
+      materialSelecionado.remove();
+      materialSelecionado = null;
+
+      alert(`Material "${nome}" deletado com sucesso.`);
+    }
+  </script>
+</body>
+</html>

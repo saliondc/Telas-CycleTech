@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Ponto de Coleta</title>
+  <link rel="stylesheet" href="css/Style3.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="info">
+        <img src="https://i.pravatar.cc/100" alt="Administrador">
+        <div>
+          <h2>Administrador(a)</h2>
+          <p>Registro de ponto de coleta</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="form-section">
+      <h3>Registrar ponto de coleta</h3>
+
+      <input type="text" id="nomePonto" placeholder="Nome" />
+      <input type="text" id="cep" placeholder="CEP" />
+      <input type="text" id="rua" placeholder="Endereço" />
+
+      <div class="endereco">
+        <input type="text" id="numero" placeholder="Numero" />
+        <input type="text" id="complemento" placeholder="Complemento" />
+      </div>
+
+      <h3>Materiais</h3>
+      <div class="materiais-lista" id="listaMateriais">
+        <p>Papel/Papelão</p>
+        <p>Plástico</p>
+        <p>Metal</p>
+        <p>Vidro</p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="cancel" onclick="cancelar()">Cancelar</button>
+      <button class="save" onclick="registrarPonto()">Registrar</button>
+    </div>
+  </div>
+
+  <script>
+    const lista = document.getElementById("listaMateriais");
+    const selecionados = new Set();
+
+    // Selecionar/deselecionar materiais
+    lista.addEventListener("click", (e) => {
+      if (e.target.tagName === "P") {
+        e.target.classList.toggle("selecionado");
+        const material = e.target.textContent;
+
+        if (selecionados.has(material)) {
+          selecionados.delete(material);
+        } else {
+          selecionados.add(material);
+        }
+      }
+    });
+
+    function cancelar() {
+      document.getElementById("nomePonto").value = "";
+      document.getElementById("cep").value = "";
+      document.getElementById("rua").value = "";
+      document.getElementById("numero").value = "";
+      document.getElementById("complemento").value = "";
+      selecionados.clear();
+
+      lista.querySelectorAll("p").forEach(p => p.classList.remove("selecionado"));
+      alert("Registro cancelado!");
+    }
+
+    function registrarPonto() {
+      const nome = document.getElementById("nomePonto").value.trim();
+      const cep = document.getElementById("cep").value.trim();
+      const rua = document.getElementById("rua").value.trim();
+      const numero = document.getElementById("numero").value.trim();
+      const complemento = document.getElementById("complemento").value.trim();
+
+      if (!nome || !cep || !rua || !numero) {
+        alert("Preencha todos os campos obrigatórios.");
+        return;
+      }
+
+      if (selecionados.size === 0) {
+        alert("Selecione ao menos um material.");
+        return;
+      }
+
+      const dados = {
+        nome,
+        cep,
+        rua,
+        numero,
+        complemento,
+        materiais: Array.from(selecionados)
+      };
+
+      console.log("Ponto de coleta registrado:", dados);
+      alert(`Ponto "${nome}" registrado com sucesso!`);
+
+      cancelar();
+    }
+  </script>
+</body>
+</html>

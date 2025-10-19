@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Coleta</title>
+  <link rel="stylesheet" href="css/Style1.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="info">
+        <img src="https://i.pravatar.cc/100" alt="Operador">
+        <div>
+          <h2>Operador(a)</h2>
+          <p>Coleta Municipal<br>Rua Ferreirinha, 805</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="form-section">
+      <h3>Materiais</h3>
+      <select id="materiais" multiple>
+        <option value="papel">Papel/Papelão</option>
+        <option value="plastico">Plástico</option>
+        <option value="metal">Metal</option>
+        <option value="vidro">Vidro</option>
+      </select>
+
+      <h3>Peso</h3>
+      <select id="peso">
+        <option value="">Selecione uma opção</option>
+        <option value="5-10kg">Entre 5 e 10kg</option>
+        <option value="10-15kg">Entre 10 e 15kg</option>
+        <option value="15-20kg">Entre 15 e 20kg</option>
+        <option value="20kg+">Acima de 20kg</option>
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button class="cancel" onclick="cancelar()">Cancelar</button>
+      <button class="save" onclick="registrar()">Registrar</button>
+    </div>
+  </div>
+
+  <script>
+    function cancelar() {
+      document.getElementById("materiais").value = "";
+      document.getElementById("peso").value = "";
+      alert("Registro cancelado!");
+    }
+
+    function registrar() {
+      const materiaisSelecionados = Array.from(
+        document.getElementById("materiais").selectedOptions
+      ).map(opt => opt.text);
+
+      const peso = document.getElementById("peso").value;
+
+      if (!materiaisSelecionados.length || !peso) {
+        alert("Por favor, selecione os materiais e o peso.");
+        return;
+      }
+
+      alert(
+        `Materiais: ${materiaisSelecionados.join(", ")}\nPeso: ${peso}\nRegistro salvo com sucesso!`
+      );
+    }
+  </script>
+</body>
+</html>
